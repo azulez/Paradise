@@ -52,6 +52,11 @@
 	if(slot_flags & slot) //Was equipped to a valid slot for this item?
 		for(var/trait in clothing_traits)
 			ADD_CLOTHING_TRAIT(user, trait)
+			if(trait == "restrained")
+				var/mob/living/carbon/U = user
+				U.handcuffed =  src
+				U.update_handcuffed()
+
 
 /obj/item/clothing/dropped(mob/user)
 	. = ..()
